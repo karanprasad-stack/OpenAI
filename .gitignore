@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+
+# Local Environment Variables
+.env
+Backend/.env
+
+# OS Files
+.DS_Store
+Thumbs.db
