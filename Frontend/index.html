@@ -41,7 +41,7 @@
             <div class="auth-alert" id="authAlert" style="display: none;"></div>
 
             <!-- LOGIN FORM -->
-            <form class="auth-form" id="loginForm">
+            <form class="auth-form" id="loginForm" action="javascript:void(0);" onsubmit="return false;">
                 <div class="form-group">
                     <label for="loginEmail">Email address</label>
                     <input type="email" id="loginEmail" placeholder="name@example.com" required autocomplete="email">
@@ -79,7 +79,7 @@
             </form>
 
             <!-- REGISTER FORM -->
-            <form class="auth-form" id="registerForm" style="display: none;">
+            <form class="auth-form" id="registerForm" style="display: none;" action="javascript:void(0);" onsubmit="return false;">
                 <div class="form-group">
                     <label for="regName">Full Name</label>
                     <input type="text" id="regName" placeholder="Karan Prasad" required autocomplete="name">
