@@ -1,7 +1,7 @@
 import express from "express";
 import crypto from "crypto";
 import Thread from "../models/Thread.js";
-import getAIResponse from "../utils/openai.js";
+import getAIResponse, { generateConversationTitle, fallbackTitle } from "../utils/openai.js";
 import { protect } from "../middleware/auth.js";
 
 const router = express.Router();
@@ -13,7 +13,7 @@ router.use(protect);
 router.get("/", async (req, res) => {
     try {
         const threads = await Thread.find({ userId: req.userId, archived: false })
-            .select("threadId title updatedAt createdAt")
+            .select("threadId title preview updatedAt createdAt")
             .sort({ updatedAt: -1 });
         res.json(threads);
     } catch (err) {
@@ -42,6 +42,7 @@ router.post("/", async (req, res) => {
             userId: req.userId,
             threadId,
             title: req.body.title || "New Chat",
+            preview: "",
             messages: []
         });
         res.status(201).json(thread);
@@ -63,10 +64,20 @@ router.post("/:threadId/messages", async (req, res) => {
         // Add user message
         thread.messages.push({ role: "user", content: message });
 
-        // Auto-generate title from the first user message if default
+        // Update preview text snippet
+        const snippet = message.trim().replace(/\s+/g, " ");
+        thread.preview = snippet.length > 90 ? snippet.substring(0, 87) + "..." : snippet;
+
+        // Auto-generate title using AI if initial message or default title
         const userMsgs = thread.messages.filter(m => m.role === "user");
         if (userMsgs.length === 1 || thread.title === "New Chat") {
-            thread.title = message.length > 36 ? message.substring(0, 36) + "..." : message;
+            try {
+                const aiTitle = await generateConversationTitle(thread.messages);
+                if (aiTitle) thread.title = aiTitle;
+            } catch (titleErr) {
+                console.error("Title generation fallback:", titleErr);
+                thread.title = fallbackTitle(message);
+            }
         }
 
         // Get AI response using user's higherIntelligence preference if set
@@ -82,7 +93,8 @@ router.post("/:threadId/messages", async (req, res) => {
         res.json({
             userMessage: { role: "user", content: message },
             assistantMessage: { role: "assistant", content: assistantContent },
-            threadTitle: thread.title
+            threadTitle: thread.title,
+            threadPreview: thread.preview
         });
     } catch (err) {
         console.error("Message processing error:", err);

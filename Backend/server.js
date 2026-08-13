@@ -27,6 +27,26 @@ app.use(cors({
 app.use(express.static(path.join(__dirname, "..", "Frontend")));
 
 // ─── API Routes ───────────────────────────────────────────
+app.get(["/health", "/api/health"], (req, res) => {
+    const dbState = mongoose.connection.readyState;
+    const dbStatusMap = {
+        0: "disconnected",
+        1: "connected",
+        2: "connecting",
+        3: "disconnecting"
+    };
+
+    res.status(200).json({
+        status: "OK",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString(),
+        database: {
+            status: dbStatusMap[dbState] || "unknown",
+            readyState: dbState
+        }
+    });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/threads", threadsRoutes);
 

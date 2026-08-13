@@ -80,4 +80,49 @@ const getAIResponse = async (input, options = {}) => {
     return "API key is not configured. Please set GROQ_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY in your .env file.";
 };
 
+export const generateConversationTitle = async (messages) => {
+    if (!messages || messages.length === 0) return "New Chat";
+
+    const titlePrompt = [
+        {
+            role: "system",
+            content: "You are a title generation assistant. Create a concise, meaningful title (3 to 7 words) summarizing the overall topic/purpose of the conversation. Do NOT use quotes, prefixes like 'Title:', or unnecessary punctuation. Return ONLY the title text."
+        },
+        ...messages.slice(-4).map(m => ({ role: m.role, content: m.content }))
+    ];
+
+    try {
+        const rawTitle = await getAIResponse(titlePrompt, { higherIntelligence: false });
+        if (rawTitle && !rawTitle.startsWith("Error") && !rawTitle.startsWith("API key")) {
+            let cleaned = rawTitle.replace(/^["' `]+|["' `]+$/g, "").replace(/^Title:\s*/i, "").trim();
+            if (cleaned.length > 0 && cleaned.length <= 60) {
+                return cleaned;
+            }
+        }
+    } catch (err) {
+        console.error("AI Title generation error:", err);
+    }
+
+    const firstUserMsg = messages.find(m => m.role === "user")?.content || "New Chat";
+    return fallbackTitle(firstUserMsg);
+};
+
+export function fallbackTitle(text) {
+    if (!text || typeof text !== "string") return "New Chat";
+    let cleaned = text.trim()
+        .replace(/^(can you|please|how do i|how to|what is|what are|explain|help me with|could you)\s+/i, "")
+        .replace(/[^\w\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    if (!cleaned) cleaned = text;
+
+    cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    const words = cleaned.split(/\s+/);
+    if (words.length > 7) {
+        return words.slice(0, 6).join(" ");
+    }
+    return cleaned.length > 40 ? cleaned.substring(0, 37) + "..." : cleaned;
+}
+
 export default getAIResponse;

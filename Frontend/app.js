@@ -37,7 +37,8 @@ const els = {
 
     // Sidebar Elements
     sidebar: document.getElementById("sidebar"),
-    sidebarCollapseBtn: document.getElementById("sidebarCollapseBtn"),
+    sidebarToggleBtn: document.getElementById("sidebarToggleBtn"),
+    sidebarCloseMobileBtn: document.getElementById("sidebarCloseMobileBtn"),
     sidebarOverlay: document.getElementById("sidebarOverlay"),
     newChatBtn: document.getElementById("newChatBtn"),
     sidebarSearchInput: document.getElementById("sidebarSearchInput"),
@@ -56,7 +57,6 @@ const els = {
 
     // Main Chat Elements
     mobileMenuBtn: document.getElementById("mobileMenuBtn"),
-    desktopExpandBtn: document.getElementById("desktopExpandBtn"),
     activeThreadTitle: document.getElementById("activeThreadTitle"),
     modelNameLabel: document.getElementById("modelNameLabel"),
     intelBadge: document.getElementById("intelBadge"),
@@ -110,6 +110,7 @@ const els = {
 
 document.addEventListener("DOMContentLoaded", () => {
     initAuth();
+    initSidebarState();
     setupEventListeners();
     setupDictation();
 });
@@ -298,9 +299,18 @@ function setupEventListeners() {
     });
 
     // Sidebar Collapse & Mobile Drawer
-    els.sidebarCollapseBtn.addEventListener("click", toggleSidebarCollapse);
-    els.desktopExpandBtn.addEventListener("click", toggleSidebarCollapse);
-    els.mobileMenuBtn.addEventListener("click", () => els.sidebar.classList.add("open"), els.sidebarOverlay.classList.add("open"));
+    if (els.sidebarToggleBtn) {
+        els.sidebarToggleBtn.addEventListener("click", toggleSidebarCollapse);
+    }
+    if (els.mobileMenuBtn) {
+        els.mobileMenuBtn.addEventListener("click", () => {
+            els.sidebar.classList.add("open");
+            els.sidebarOverlay.classList.add("open");
+        });
+    }
+    if (els.sidebarCloseMobileBtn) {
+        els.sidebarCloseMobileBtn.addEventListener("click", closeMobileSidebar);
+    }
     els.sidebarOverlay.addEventListener("click", closeMobileSidebar);
 
     // New Chat Buttons
@@ -597,12 +607,15 @@ function renderSidebarThreads() {
     els.sidebarHistory.innerHTML = "";
 
     const query = state.searchQuery;
-    const filtered = state.threads.filter(t => t.title.toLowerCase().includes(query));
+    const filtered = state.threads.filter(t => 
+        t.title.toLowerCase().includes(query) || 
+        (t.preview && t.preview.toLowerCase().includes(query))
+    );
 
     if (filtered.length === 0) {
         els.sidebarHistory.innerHTML = `
             <div style="padding: 24px 12px; color: var(--text-tertiary); font-size: 13px; text-align: center;">
-                ${query ? "No matching conversations" : "No conversations yet"}
+                ${query ? "No matching conversations" : "No conversations yet<br><span style='font-size:12px;opacity:0.8;'>Start a new chat to begin.</span>"}
             </div>
         `;
         return;
@@ -624,9 +637,24 @@ function renderSidebarThreads() {
             item.className = `thread-item${thread.threadId === state.activeThreadId ? " active" : ""}`;
             item.dataset.threadId = thread.threadId;
 
+            const relTime = formatRelativeTime(thread.updatedAt || thread.createdAt);
+            const previewText = thread.preview || "No preview available";
+            item.title = `${thread.title}${relTime ? ' • ' + relTime : ''}`;
+
             item.innerHTML = `
-                <span class="thread-item-title">${escapeHtml(thread.title)}</span>
-                <button class="thread-actions-btn" title="Options">
+                <div class="thread-item-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <div class="thread-item-body">
+                    <div class="thread-item-top">
+                        <span class="thread-item-title">${escapeHtml(thread.title)}</span>
+                        ${relTime ? `<span class="thread-item-time">${escapeHtml(relTime)}</span>` : ""}
+                    </div>
+                    <div class="thread-item-preview">${escapeHtml(previewText)}</div>
+                </div>
+                <button class="thread-actions-btn" title="Options" aria-label="Conversation options">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                 </button>
             `;
@@ -824,11 +852,18 @@ async function handleSendMessage() {
         // Append Assistant Response
         appendMessageBubble("assistant", res.assistantMessage.content, new Date().toISOString(), true);
 
-        // Update Title if changed on backend
-        if (res.threadTitle) {
-            els.activeThreadTitle.textContent = res.threadTitle;
+        // Update Title & Preview if changed on backend
+        if (res.threadTitle || res.threadPreview) {
+            if (res.threadTitle) {
+                els.activeThreadTitle.textContent = res.threadTitle;
+            }
             const threadObj = state.threads.find(t => t.threadId === state.activeThreadId);
-            if (threadObj) threadObj.title = res.threadTitle;
+            if (threadObj) {
+                if (res.threadTitle) threadObj.title = res.threadTitle;
+                if (res.threadPreview) threadObj.preview = res.threadPreview;
+                threadObj.updatedAt = new Date().toISOString();
+            }
+            renderSidebarThreads();
         }
 
         await loadThreads();
@@ -1022,9 +1057,45 @@ function renderMarkdown(text) {
 //  9. UI HELPER UTILITIES
 // ═══════════════════════════════════════════════════════════
 
+function initSidebarState() {
+    const isCollapsed = localStorage.getItem("sidebar_collapsed") === "true";
+    if (isCollapsed && window.innerWidth > 768) {
+        els.sidebar.classList.add("collapsed");
+        updateSidebarToggleTooltip(true);
+    }
+}
+
 function toggleSidebarCollapse() {
     const isCollapsed = els.sidebar.classList.toggle("collapsed");
-    els.desktopExpandBtn.style.display = isCollapsed ? "flex" : "none";
+    localStorage.setItem("sidebar_collapsed", isCollapsed ? "true" : "false");
+    updateSidebarToggleTooltip(isCollapsed);
+}
+
+function updateSidebarToggleTooltip(isCollapsed) {
+    if (els.sidebarToggleBtn) {
+        els.sidebarToggleBtn.setAttribute("title", isCollapsed ? "Expand sidebar" : "Collapse sidebar");
+        els.sidebarToggleBtn.setAttribute("aria-label", isCollapsed ? "Expand sidebar" : "Collapse sidebar");
+    }
+}
+
+function formatRelativeTime(dateString) {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "";
+    const now = new Date();
+    const diffMs = now - date;
+    const diffSec = Math.floor(diffMs / 1000);
+    const diffMin = Math.floor(diffSec / 60);
+    const diffHour = Math.floor(diffMin / 60);
+    const diffDay = Math.floor(diffHour / 24);
+
+    if (diffMin < 1) return "Just now";
+    if (diffMin < 60) return `${diffMin} min ago`;
+    if (diffHour < 24) return `${diffHour} ${diffHour === 1 ? "hour" : "hours"} ago`;
+    if (diffDay === 1) return "Yesterday";
+    if (diffDay < 7) return `${diffDay} days ago`;
+    
+    return date.toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
 function closeMobileSidebar() {

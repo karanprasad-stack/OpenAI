@@ -39,6 +39,11 @@ const ThreadSchema = new mongoose.Schema({
         default: "New Chat"
     },
 
+    preview: {
+        type: String,
+        default: ""
+    },
+
     archived: {
         type: Boolean,
         default: false
