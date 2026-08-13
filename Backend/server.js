@@ -25,6 +25,7 @@ app.use(cors({
 
 // Serve Frontend static files
 app.use(express.static(path.join(__dirname, "..", "Frontend")));
+app.get("/favicon.ico", (req, res) => res.status(204).end());
 
 // ─── API Routes ───────────────────────────────────────────
 app.get(["/health", "/api/health"], (req, res) => {
