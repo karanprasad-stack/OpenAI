@@ -51,13 +51,11 @@ app.get(["/health", "/api/health"], (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/threads", threadsRoutes);
 
-// 404 Handler for API routes
-app.use("/api/*", (req, res) => {
-    res.status(404).json({ error: `API endpoint ${req.originalUrl} not found` });
-});
-
-// Fallback: serve index.html for SPA (Express 5 compatible)
-app.get("*", (req, res) => {
+// Fallback: serve index.html for SPA & 404 for missing API routes (Express 5 compatible)
+app.use((req, res) => {
+    if (req.path.startsWith("/api/")) {
+        return res.status(404).json({ error: `API endpoint ${req.originalUrl} not found` });
+    }
     res.sendFile(path.join(__dirname, "..", "Frontend", "index.html"));
 });
 
