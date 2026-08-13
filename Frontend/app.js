@@ -195,7 +195,7 @@ function updateProfileUI() {
 //  2. API HELPER
 // ═══════════════════════════════════════════════════════════
 
-async function apiRequest(endpoint, method = "GET", body = null) {
+async function apiRequest(endpoint, method = "GET", body = null, _retries = 3) {
     const headers = { "Content-Type": "application/json" };
     if (state.token) {
         headers["Authorization"] = `Bearer ${state.token}`;
@@ -207,6 +207,18 @@ async function apiRequest(endpoint, method = "GET", body = null) {
     }
 
     const res = await fetch(`${API_BASE}${endpoint}`, config);
+
+    // Guard against non-JSON responses (e.g. Render cold-start HTML gateway pages)
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+        if (_retries > 0) {
+            // Server is warming up — wait 4s and retry automatically
+            await new Promise(r => setTimeout(r, 4000));
+            return apiRequest(endpoint, method, body, _retries - 1);
+        }
+        throw new Error("Server is still warming up — please wait a moment and try again.");
+    }
+
     const data = await res.json();
 
     if (!res.ok) {
