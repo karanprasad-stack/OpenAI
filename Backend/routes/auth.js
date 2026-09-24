@@ -193,4 +193,61 @@ router.delete("/account", protect, async (req, res) => {
     }
 });
 
+// @route   POST /api/auth/session
+// @desc    Get or initialize default user session
+router.post("/session", async (req, res) => {
+    try {
+        let user = null;
+
+        // 1. Check if valid token was provided
+        let token = null;
+        if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+            token = req.headers.authorization.split(" ")[1];
+        } else if (req.cookies && req.cookies.token) {
+            token = req.cookies.token;
+        }
+
+        if (token) {
+            try {
+                const JWT_SECRET = process.env.JWT_SECRET || "openai-chat-secret-key-2026-secure";
+                const jwt = (await import("jsonwebtoken")).default;
+                const decoded = jwt.verify(token, JWT_SECRET);
+                user = await User.findById(decoded.id).select("-password");
+            } catch (jwtErr) {
+                // Token expired/invalid, continue to fallback
+            }
+        }
+
+        // 2. If no valid user from token, fetch primary or first user
+        if (!user) {
+            user = await User.findOne({ email: "karanprasad7654@gmail.com" });
+        }
+        if (!user) {
+            user = await User.findOne({});
+        }
+
+        // 3. If no user in database at all, create default profile
+        if (!user) {
+            user = await User.create({
+                name: "Karan Prasad",
+                email: "karanprasad7654@gmail.com",
+                password: "password123",
+                username: "karanprasad"
+            });
+        }
+
+        const sessionToken = generateToken(user._id);
+        setTokenCookie(res, sessionToken);
+
+        res.json({
+            user: user.toJSON ? user.toJSON() : user,
+            token: sessionToken
+        });
+    } catch (err) {
+        console.error("Session endpoint error:", err);
+        res.status(500).json({ error: "Failed to initialize user session" });
+    }
+});
+
 export default router;
+

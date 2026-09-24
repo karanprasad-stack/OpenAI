@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 
 import authRoutes from "./routes/auth.js";
 import threadsRoutes from "./routes/threads.js";
+import { getActiveModelInfo } from "./utils/openai.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,11 +42,17 @@ app.get(["/health", "/api/health"], (req, res) => {
         status: "OK",
         uptime: process.uptime(),
         timestamp: new Date().toISOString(),
+        model: getActiveModelInfo(false),
         database: {
             status: dbStatusMap[dbState] || "unknown",
             readyState: dbState
         }
     });
+});
+
+app.get("/api/model-info", (req, res) => {
+    const isHighIntel = req.query.highIntel === "true";
+    res.status(200).json(getActiveModelInfo(isHighIntel));
 });
 
 app.use("/api/auth", authRoutes);

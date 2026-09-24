@@ -13,8 +13,8 @@ router.use(protect);
 router.get("/", async (req, res) => {
     try {
         const threads = await Thread.find({ userId: req.userId, archived: false })
-            .select("threadId title preview updatedAt createdAt")
-            .sort({ updatedAt: -1 });
+            .select("threadId title preview pinned updatedAt createdAt")
+            .sort({ pinned: -1, updatedAt: -1 });
         res.json(threads);
     } catch (err) {
         console.error("Fetch threads error:", err);
@@ -43,6 +43,7 @@ router.post("/", async (req, res) => {
             threadId,
             title: req.body.title || "New Chat",
             preview: "",
+            pinned: req.body.pinned || false,
             messages: []
         });
         res.status(201).json(thread);
@@ -91,6 +92,7 @@ router.post("/:threadId/messages", async (req, res) => {
         await thread.save();
 
         res.json({
+            threadId: thread.threadId,
             userMessage: { role: "user", content: message },
             assistantMessage: { role: "assistant", content: assistantContent },
             threadTitle: thread.title,
@@ -102,15 +104,16 @@ router.post("/:threadId/messages", async (req, res) => {
     }
 });
 
-// PATCH update thread title or archive status
+// PATCH update thread title, pinned, or archive status
 router.patch("/:threadId", async (req, res) => {
     try {
-        const { title, archived } = req.body;
+        const { title, archived, pinned } = req.body;
         const thread = await Thread.findOne({ threadId: req.params.threadId, userId: req.userId });
         if (!thread) return res.status(404).json({ error: "Thread not found" });
 
         if (title !== undefined) thread.title = title;
         if (archived !== undefined) thread.archived = archived;
+        if (pinned !== undefined) thread.pinned = pinned;
         thread.updatedAt = Date.now();
         await thread.save();
 
@@ -134,3 +137,4 @@ router.delete("/:threadId", async (req, res) => {
 });
 
 export default router;
+

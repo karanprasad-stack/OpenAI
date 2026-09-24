@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system" data-accent="default" data-contrast="default" data-icon-color="default">
+<html lang="en" data-theme="dark" data-accent="default" data-contrast="default" data-icon-color="default">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Next-generation AI Chat Assistant with intelligent models, dynamic themes, and persistent search.">
-    <title>AI Assistant</title>
+    <meta name="description" content="JARVIS — Your Personal AI Assistant. Minimal, fast, and intelligent.">
+    <title>JARVIS — Your Personal AI Assistant</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="/style.css">
@@ -20,155 +20,119 @@
 <body>
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <!--  1. AUTHENTICATION CONTAINER (LOGIN / REGISTER)            -->
+    <!--  1. AUTHENTICATION CONTAINER (MOCK / OPTIONAL)             -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <div class="auth-container" id="authContainer" style="display: none;">
         <div class="auth-card">
             
-            <!-- Auth Header -->
             <div class="auth-header">
-                <div class="auth-logo">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/>
-                        <path d="M12 8v8M8 12h8"/>
-                    </svg>
+                <div class="jarvis-core-orb auth-orb">
+                    <span class="core-ring ring-1"></span>
+                    <span class="core-ring ring-2"></span>
+                    <span class="core-point"></span>
                 </div>
-                <h1 class="auth-title" id="authTitle">Welcome back</h1>
-                <p class="auth-subtitle" id="authSubtitle">Continue your conversations with AI Assistant</p>
+                <h2 class="auth-title" id="authTitle">Welcome to JARVIS</h2>
+                <p class="auth-subtitle" id="authSubtitle">Your Personal AI Assistant</p>
             </div>
 
-            <!-- Global Auth Error Alert -->
             <div class="auth-alert" id="authAlert" style="display: none;"></div>
 
             <!-- LOGIN FORM -->
             <form class="auth-form" id="loginForm">
                 <div class="form-group">
-                    <label for="loginEmail">Email address</label>
-                    <input type="email" id="loginEmail" placeholder="name@example.com" required autocomplete="email">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="karan@example.com" value="karan@example.com" required autocomplete="email">
                 </div>
 
                 <div class="form-group">
                     <div class="label-row">
                         <label for="loginPassword">Password</label>
-                        <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot password?</a>
+                        <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot?</a>
                     </div>
                     <div class="password-input-wrapper">
-                        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                        <input type="password" id="loginPassword" placeholder="••••••••" value="password123" required autocomplete="current-password">
                         <button type="button" class="toggle-password-btn" data-for="loginPassword" aria-label="Toggle password visibility">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
                 </div>
 
-                <div class="form-checkbox-row">
-                    <label class="checkbox-container">
-                        <input type="checkbox" id="rememberMe" checked>
-                        <span class="checkmark"></span>
-                        Remember me on this device
-                    </label>
-                </div>
-
-                <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
-                    <span class="btn-text">Sign In</span>
-                    <div class="spinner" style="display: none;"></div>
+                <button type="submit" class="btn btn-primary" id="loginSubmitBtn">
+                    <span class="btn-text">Access Assistant</span>
                 </button>
-
-                <p class="auth-switch-text">
-                    Don't have an account? <a href="#" id="showRegisterLink">Create account</a>
-                </p>
             </form>
-
-            <!-- REGISTER FORM -->
-            <form class="auth-form" id="registerForm" style="display: none;">
-                <div class="form-group">
-                    <label for="regName">Full Name</label>
-                    <input type="text" id="regName" placeholder="Karan Prasad" required autocomplete="name">
-                </div>
-
-                <div class="form-group">
-                    <label for="regEmail">Email address</label>
-                    <input type="email" id="regEmail" placeholder="name@example.com" required autocomplete="email">
-                </div>
-
-                <div class="form-group">
-                    <label for="regUsername">Username (Optional)</label>
-                    <input type="text" id="regUsername" placeholder="karanprasad" autocomplete="username">
-                </div>
-
-                <div class="form-group">
-                    <label for="regPassword">Password</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" required autocomplete="new-password">
-                        <button type="button" class="toggle-password-btn" data-for="regPassword" aria-label="Toggle password visibility">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="regConfirmPassword">Confirm Password</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required autocomplete="new-password">
-                        <button type="button" class="toggle-password-btn" data-for="regConfirmPassword" aria-label="Toggle password visibility">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
-                    <span class="btn-text">Create Account</span>
-                    <div class="spinner" style="display: none;"></div>
-                </button>
-
-                <p class="auth-switch-text">
-                    Already have an account? <a href="#" id="showLoginLink">Sign in</a>
-                </p>
-            </form>
-
         </div>
     </div>
 
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <!--  2. MAIN APPLICATION LAYOUT (SIDEBAR + CHAT VIEW)          -->
+    <!--  2. MAIN APPLICATION LAYOUT (LINEAR × CHATGPT × APPLE)     -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <div class="app-layout" id="appLayout" style="display: none;">
+    <div class="app-layout" id="appLayout">
         
         <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
             
-            <!-- Sidebar Header with Toggle & Mobile Close -->
+            <!-- Sidebar Header: Brand Mark Only -->
             <div class="sidebar-header">
-                <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Collapse sidebar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="12" x2="21" y2="12"/>
-                        <line x1="3" y1="6" x2="21" y2="6"/>
-                        <line x1="3" y1="18" x2="21" y2="18"/>
-                    </svg>
-                </button>
-                <button class="sidebar-close-mobile-btn" id="sidebarCloseMobileBtn" aria-label="Close sidebar menu" title="Close menu">✕</button>
+                <div class="sidebar-brand">
+                    <div class="jarvis-core-orb small">
+                        <span class="core-ring ring-1"></span>
+                        <span class="core-ring ring-2"></span>
+                        <span class="core-point"></span>
+                    </div>
+                    <div class="brand-text-col">
+                        <span class="brand-name">JARVIS</span>
+                        <span class="brand-desc">Personal Assistant</span>
+                    </div>
+                </div>
             </div>
 
-            <!-- New Chat Button Area -->
-            <div class="sidebar-action-container">
+            <!-- New Chat Action -->
+            <div class="sidebar-action-wrap">
                 <button class="new-chat-btn" id="newChatBtn" title="New Chat (Ctrl+Shift+O)" aria-label="New Chat">
-                    <svg class="new-chat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                     <span class="new-chat-label">New Chat</span>
                 </button>
             </div>
 
-            <!-- Search Conversations -->
-            <div class="sidebar-search">
-                <div class="search-wrapper">
-                    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <!-- Search Bar -->
+            <div class="sidebar-search-wrap">
+                <div class="search-box">
+                    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input type="text" id="sidebarSearchInput" placeholder="Search conversations... (Ctrl+K)" autocomplete="off">
                     <button class="search-clear-btn" id="searchClearBtn" style="display:none;" title="Clear search">✕</button>
                 </div>
             </div>
 
-            <!-- Conversation Groups -->
+            <!-- Workspace Navigation Section -->
+            <div class="sidebar-section-header">Workspace</div>
+            <div class="sidebar-nav-list" id="sidebarNavCategories">
+                <button class="sidebar-nav-item active" data-cat="chats">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Chats</span>
+                </button>
+                <button class="sidebar-nav-item" data-cat="memory">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>Memory</span>
+                    <span class="badge badge-pro">PRO</span>
+                </button>
+                <button class="sidebar-nav-item" data-cat="actions">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Actions</span>
+                    <span class="badge badge-beta">BETA</span>
+                </button>
+                <button class="sidebar-nav-item" data-cat="files">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Files</span>
+                </button>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Conversation Groups List (Today, Yesterday, Previous 7 days) -->
             <div class="sidebar-history" id="sidebarHistory">
-                <!-- Grouped list rendered by app.js: Today, Yesterday, Previous 7 Days, Older -->
+                <!-- Injected dynamically -->
             </div>
 
             <!-- User Profile Area -->
@@ -176,36 +140,32 @@
                 <div class="user-profile-card" id="userProfileCard" tabindex="0" title="User Profile">
                     <div class="user-avatar" id="userAvatar">K</div>
                     <div class="user-info">
-                        <span class="user-name" id="userName">Karan</span>
+                        <span class="user-name" id="userName">Karan Prasad</span>
                         <span class="user-email" id="userEmail">karan@example.com</span>
                     </div>
-                    <button class="user-menu-dots" id="userMenuDotsBtn" aria-label="User settings menu">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                    <button class="user-menu-dots" id="userMenuDotsBtn" aria-label="Settings menu">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                     </button>
                 </div>
 
                 <!-- User Popup Menu -->
                 <div class="user-popup-menu" id="userPopupMenu" style="display: none;">
                     <button class="menu-item" id="menuProfileBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         <span>Profile</span>
                     </button>
                     <button class="menu-item" id="menuSettingsBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         <span>Settings</span>
                     </button>
                     <button class="menu-item" id="menuAppearanceBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                         <span>Appearance</span>
                     </button>
-                    <button class="menu-item" id="menuShortcutsBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M18 12h.01M8 16h8"/></svg>
-                        <span>Keyboard shortcuts</span>
-                    </button>
                     <div class="menu-divider"></div>
-                    <button class="menu-item text-danger" id="menuSignOutBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                        <span>Sign out</span>
+                    <button class="menu-item menu-item-danger" id="menuSignOutBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Lock</span>
                     </button>
                 </div>
             </div>
@@ -218,31 +178,32 @@
         <!-- MAIN CHAT AREA -->
         <main class="main-chat-area" id="mainChatArea">
             
-            <!-- Header Bar -->
+            <!-- Top Header: Single Sidebar Toggle + Title on Left, Status + New Chat + Settings on Right -->
             <header class="chat-header">
                 <div class="header-left">
-                    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar menu" title="Open menu">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <button class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Toggle sidebar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="9" y1="3" x2="9" y2="21"/>
+                        </svg>
                     </button>
-                    <h2 class="active-thread-title" id="activeThreadTitle" contenteditable="false" title="Click to rename chat">New Chat</h2>
+                    <h1 class="header-title" id="activeThreadTitle" contenteditable="false" title="Click to rename conversation">New Conversation</h1>
                 </div>
 
                 <div class="header-right">
-                    <div class="model-badge" title="AI Model active">
-                        <span class="badge-dot"></span>
-                        <span id="modelNameLabel">Llama 3.3 70B</span>
+                    <!-- Clean Status Pill with Hover/Click Telemetry Popover -->
+                    <div class="status-container" id="jarvisStatusContainer">
+                        <!-- Rendered by jarvisStatus.js -->
                     </div>
 
-                    <div class="intel-badge" id="intelBadge" style="display:none;" title="Higher Intelligence Mode active">
-                        ⚡ High Intelligence
-                    </div>
-
-                    <button class="icon-btn" id="headerNewChatBtn" title="New Chat">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    <!-- New Chat (+) -->
+                    <button class="icon-btn" id="headerNewChatBtn" title="New Conversation (Ctrl+Shift+O)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                     </button>
 
-                    <button class="icon-btn" id="headerSettingsBtn" title="Settings">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <!-- Settings -->
+                    <button class="icon-btn" id="headerSettingsBtn" title="JARVIS Settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </button>
                 </div>
             </header>
@@ -252,89 +213,60 @@
                 
                 <!-- Welcome / Empty Screen -->
                 <div class="welcome-screen" id="welcomeScreen">
-                    <div class="welcome-badge">✦ AI Assistant</div>
-                    <h1 class="welcome-heading">How can I help you today?</h1>
-                    <p class="welcome-subheading">Ask anything, brainstorm ideas, write code, analyze information, or work through complex problems.</p>
+                    <!-- Dynamic Greeting Container -->
+                    <div class="greeting-container" id="greetingContainer">
+                        <!-- Rendered by greeting.js -->
+                    </div>
                     
-                    <div class="suggestions-grid" id="suggestionsGrid">
-                        <button class="suggestion-card" data-prompt="Explain quantum computing in simple terms with key examples">
-                            <div class="card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                            </div>
-                            <div class="card-content">
-                                <span class="card-title">Explain quantum computing</span>
-                                <span class="card-desc">Break down complex concepts simply</span>
-                            </div>
-                        </button>
-
-                        <button class="suggestion-card" data-prompt="Write a modern Node.js and Express REST API script with input validation">
-                            <div class="card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                            </div>
-                            <div class="card-content">
-                                <span class="card-title">Write a clean REST API script</span>
-                                <span class="card-desc">Code generation in JavaScript or Python</span>
-                            </div>
-                        </button>
-
-                        <button class="suggestion-card" data-prompt="What are the essential best practices for web performance and SEO optimization?">
-                            <div class="card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                            </div>
-                            <div class="card-content">
-                                <span class="card-title">Best practices for Web Performance</span>
-                                <span class="card-desc">Architectural and UX guidance</span>
-                            </div>
-                        </button>
-
-                        <button class="suggestion-card" data-prompt="Help me brainstorm 5 unique AI startup ideas with technical differentiation">
-                            <div class="card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            </div>
-                            <div class="card-content">
-                                <span class="card-title">Brainstorm startup ideas</span>
-                                <span class="card-desc">Creative business and AI concepts</span>
-                            </div>
-                        </button>
+                    <!-- 4 JARVIS Capability Cards -->
+                    <div class="capabilities-grid" id="suggestionsGrid">
+                        <!-- Rendered by capabilityCards.js -->
                     </div>
                 </div>
 
-                <!-- Messages Feed -->
+                <!-- Messages Feed (Max Width 720px Grid) -->
                 <div class="messages-feed" id="messagesFeed" style="display: none;">
                     <!-- Appended dynamically -->
                 </div>
 
             </div>
 
-            <!-- Fixed Input Composer Area -->
+            <!-- Unified Fixed Input Composer: 📎 | Ask JARVIS anything... | 🎙 | ➜ -->
             <div class="composer-container">
                 <div class="composer-box" id="composerBox">
                     
-                    <!-- File attachment preview indicator if file selected -->
+                    <!-- File attachment preview indicator -->
                     <div class="file-preview-bar" id="filePreviewBar" style="display: none;">
-                        <span class="file-name" id="fileNameLabel">image.png</span>
-                        <button class="remove-file-btn" id="removeFileBtn">✕</button>
+                        <span class="file-name" id="fileNameLabel">file.txt</span>
+                        <button class="remove-file-btn" id="removeFileBtn" title="Remove attachment">✕</button>
                     </div>
 
-                    <div class="composer-row">
-                        <button class="composer-btn" id="attachBtn" title="Attach image or text file">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                            <input type="file" id="fileInput" accept="image/*,text/*" style="display: none;">
+                    <div class="composer-inner-row">
+                        <!-- Attachment Button -->
+                        <button class="composer-action-btn" id="attachBtn" title="Attach file or context">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                            <input type="file" id="fileInput" accept="image/*,text/*,.json,.js,.py,.md,.csv" style="display: none;">
                         </button>
 
-                        <textarea id="composerInput" placeholder="Ask anything" rows="1" autofocus></textarea>
+                        <!-- Input Field -->
+                        <textarea id="composerInput" placeholder="Ask JARVIS anything..." rows="1" autofocus></textarea>
 
-                        <button class="composer-btn dictation-btn" id="dictationBtn" title="Enable speech dictation">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        <!-- Voice Button -->
+                        <button class="composer-action-btn voice-btn" id="dictationBtn" title="Voice input (JARVIS Voice)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
                         </button>
 
-                        <button class="send-submit-btn" id="sendSubmitBtn" disabled title="Send message (Enter)">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                        <!-- Send Button (Inside Container) -->
+                        <button class="composer-send-btn" id="sendSubmitBtn" disabled title="Send message (Enter)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
                         </button>
                     </div>
                 </div>
-
-                <p class="composer-disclaimer">AI can make mistakes. Consider verifying important details.</p>
             </div>
 
         </main>
@@ -342,327 +274,179 @@
 
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <!--  3. SETTINGS & PROFILE MODAL DIALOG                        -->
+    <!--  3. FLOATING CONTEXT MENU (ANCHORED TO 3-DOT BUTTON)       -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="floating-context-menu" id="floatingContextMenu" style="display: none;">
+        <button class="context-menu-item" id="ctxRenameBtn">
+            <span class="ctx-icon">✏️</span>
+            <span>Rename</span>
+        </button>
+        <button class="context-menu-item" id="ctxPinBtn">
+            <span class="ctx-icon">📌</span>
+            <span>Pin Chat</span>
+        </button>
+        <button class="context-menu-item" id="ctxDuplicateBtn">
+            <span class="ctx-icon">📋</span>
+            <span>Duplicate</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item context-item-danger" id="ctxDeleteBtn">
+            <span class="ctx-icon">🗑</span>
+            <span>Delete</span>
+        </button>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  4. SETTINGS MODAL DIALOG (APPEARANCE, ASSISTANT, MODEL)   -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <div class="modal-backdrop" id="settingsModalBackdrop" style="display: none;">
         <div class="settings-modal" id="settingsModal">
             
             <div class="modal-header">
-                <h3 class="modal-title">Settings</h3>
+                <h3 class="modal-title">JARVIS Settings</h3>
                 <button class="modal-close-btn" id="settingsModalCloseBtn" aria-label="Close settings">✕</button>
             </div>
 
             <div class="settings-body">
                 
-                <!-- Settings Tabs Nav -->
+                <!-- Navigation Tabs -->
                 <nav class="settings-nav">
-                    <button class="nav-tab-item active" data-tab="account">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span>Account</span>
-                    </button>
-                    <button class="nav-tab-item" data-tab="appearance">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <button class="nav-tab-item active" data-tab="appearance">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                         <span>Appearance</span>
                     </button>
-                    <button class="nav-tab-item" data-tab="chat">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        <span>Chat</span>
+                    <button class="nav-tab-item" data-tab="assistant">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Assistant</span>
                     </button>
-                    <button class="nav-tab-item" data-tab="notifications">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        <span>Notifications</span>
+                    <button class="nav-tab-item" data-tab="model">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        <span>Model</span>
                     </button>
-                    <button class="nav-tab-item" data-tab="privacy">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        <span>Privacy & Security</span>
-                    </button>
-                    <button class="nav-tab-item" data-tab="shortcuts">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M18 12h.01M8 16h8"/></svg>
-                        <span>Keyboard Shortcuts</span>
-                    </button>
-                    <button class="nav-tab-item" data-tab="about">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                        <span>About</span>
+                    <button class="nav-tab-item" data-tab="system">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span>System</span>
                     </button>
                 </nav>
 
-                <!-- Settings Content Panes -->
+                <!-- Tab Panes -->
                 <div class="settings-content">
                     
-                    <!-- TAB 1: ACCOUNT -->
-                    <div class="tab-pane active" id="paneAccount">
-                        <h4 class="pane-title">Account Settings</h4>
-                        
-                        <div class="profile-avatar-section">
-                            <div class="large-avatar" id="modalAvatarPreview">K</div>
-                            <div class="avatar-controls">
-                                <button class="btn btn-secondary" id="changeAvatarBtn">Change Photo</button>
-                                <button class="btn btn-ghost" id="removeAvatarBtn">Remove</button>
-                                <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
-                            </div>
-                        </div>
-
-                        <form id="profileDetailsForm" class="settings-form">
-                            <div class="form-group">
-                                <label for="profName">Full Name</label>
-                                <input type="text" id="profName" value="Karan Prasad" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="profUsername">Username</label>
-                                <input type="text" id="profUsername" value="karanprasad">
-                            </div>
-                            <div class="form-group">
-                                <label for="profEmail">Email Address</label>
-                                <input type="email" id="profEmail" value="karan@example.com" disabled>
-                                <small class="input-note">Email address cannot be modified directly.</small>
-                            </div>
-                            <div class="form-group">
-                                <label for="profBio">Bio</label>
-                                <textarea id="profBio" rows="2" placeholder="Tell us a little about yourself..."></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
-                        </form>
-
-                        <div class="settings-divider"></div>
-
-                        <h4 class="pane-title">Change Password</h4>
-                        <form id="changePasswordForm" class="settings-form">
-                            <div class="form-group">
-                                <label for="currPassword">Current Password</label>
-                                <input type="password" id="currPassword" required placeholder="••••••••">
-                            </div>
-                            <div class="form-group">
-                                <label for="newPassword">New Password</label>
-                                <input type="password" id="newPassword" required placeholder="Minimum 6 characters">
-                            </div>
-                            <div class="form-group">
-                                <label for="confirmNewPassword">Confirm New Password</label>
-                                <input type="password" id="confirmNewPassword" required placeholder="Re-enter new password">
-                            </div>
-                            <button type="submit" class="btn btn-secondary" id="savePasswordBtn">Update Password</button>
-                        </form>
-                    </div>
-
-                    <!-- TAB 2: APPEARANCE -->
-                    <div class="tab-pane" id="paneAppearance">
+                    <!-- TAB 1: APPEARANCE -->
+                    <div class="tab-pane active" id="paneAppearance">
                         <h4 class="pane-title">Appearance</h4>
-                        <p class="pane-subtitle">Customize how AI Assistant looks on your device.</p>
+                        <p class="pane-subtitle">Customize theme and accent colors.</p>
 
-                        <!-- Theme Selection -->
-                        <div class="setting-group">
-                            <label class="setting-label">Theme</label>
-                            <div class="theme-options-grid">
-                                <button class="theme-card-option" data-theme="system">
-                                    <div class="theme-preview system-preview">
-                                        <div class="half light"></div>
-                                        <div class="half dark"></div>
-                                    </div>
-                                    <span>System</span>
-                                </button>
-                                <button class="theme-card-option" data-theme="light">
-                                    <div class="theme-preview light-preview"></div>
-                                    <span>Light</span>
-                                </button>
-                                <button class="theme-card-option" data-theme="dark">
-                                    <div class="theme-preview dark-preview"></div>
+                        <div class="settings-section">
+                            <label class="section-label">Theme Mode</label>
+                            <div class="theme-grid">
+                                <div class="theme-card-option active" data-theme="dark">
+                                    <div class="theme-preview dark"></div>
                                     <span>Dark</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Accent Color -->
-                        <div class="setting-group">
-                            <label class="setting-label">Accent Color</label>
-                            <div class="accent-swatches-grid">
-                                <button class="accent-swatch-btn default" data-accent="default" title="Default Teal/Indigo"></button>
-                                <button class="accent-swatch-btn blue" data-accent="blue" title="Electric Blue"></button>
-                                <button class="accent-swatch-btn purple" data-accent="purple" title="Royal Purple"></button>
-                                <button class="accent-swatch-btn green" data-accent="green" title="Emerald Green"></button>
-                                <button class="accent-swatch-btn orange" data-accent="orange" title="Sunset Orange"></button>
-                                <button class="accent-swatch-btn pink" data-accent="pink" title="Hot Pink"></button>
-                                <button class="accent-swatch-btn red" data-accent="red" title="Crimson Red"></button>
-                            </div>
-                        </div>
-
-                        <!-- Contrast -->
-                        <div class="setting-group">
-                            <div class="setting-row">
-                                <div>
-                                    <label class="setting-label">Contrast</label>
-                                    <p class="setting-desc">Increase border visibility and text contrast throughout the interface.</p>
                                 </div>
-                                <select id="contrastSelect" class="setting-select">
-                                    <option value="default">Default</option>
-                                    <option value="high">High contrast</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Icon Color -->
-                        <div class="setting-group">
-                            <div class="setting-row">
-                                <div>
-                                    <label class="setting-label">Icon Color</label>
-                                    <p class="setting-desc">Adjust icon contrast mode.</p>
+                                <div class="theme-card-option" data-theme="light">
+                                    <div class="theme-preview light"></div>
+                                    <span>Light</span>
                                 </div>
-                                <select id="iconColorSelect" class="setting-select">
-                                    <option value="default">Default</option>
-                                    <option value="white">Monochrome Light</option>
-                                    <option value="black">Monochrome Dark</option>
-                                </select>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <label class="section-label">Accent Color</label>
+                            <div class="accent-swatches">
+                                <button class="accent-swatch-btn active" data-accent="default" style="background:#6366f1;" title="Indigo"></button>
+                                <button class="accent-swatch-btn" data-accent="blue" style="background:#38bdf8;" title="Cyan"></button>
+                                <button class="accent-swatch-btn" data-accent="purple" style="background:#8b5cf6;" title="Purple"></button>
+                                <button class="accent-swatch-btn" data-accent="green" style="background:#10b981;" title="Emerald"></button>
+                                <button class="accent-swatch-btn" data-accent="orange" style="background:#f97316;" title="Amber"></button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- TAB 3: CHAT -->
-                    <div class="tab-pane" id="paneChat">
-                        <h4 class="pane-title">Chat Preferences</h4>
+                    <!-- TAB 2: ASSISTANT -->
+                    <div class="tab-pane" id="paneAssistant">
+                        <h4 class="pane-title">Assistant Configuration</h4>
+                        <p class="pane-subtitle">Configure assistant personality and voice behavior.</p>
 
-                        <!-- Higher Intelligence -->
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Higher intelligence</span>
-                                <span class="toggle-desc">Automatically use higher intelligence reasoning parameters when answering complex prompts.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleHigherIntel">
-                                <span class="slider"></span>
-                            </label>
+                        <div class="form-group">
+                            <label for="settingAssistantName">Assistant Name</label>
+                            <input type="text" id="settingAssistantName" value="JARVIS">
                         </div>
 
-                        <!-- Dictation -->
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Enable Dictation</span>
-                                <span class="toggle-desc">Enable speech-to-text microphone button in the chat input composer.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleDictation" checked>
-                                <span class="slider"></span>
-                            </label>
+                        <div class="form-group" style="margin-top: 14px;">
+                            <label for="settingVoicePersonality">Voice Persona</label>
+                            <select id="settingVoicePersonality" class="settings-select">
+                                <option value="british-formal" selected>British Formal (Classic JARVIS)</option>
+                                <option value="concise-pro">Concise Professional</option>
+                                <option value="tech-companion">Tech Companion</option>
+                            </select>
                         </div>
 
-                        <!-- Enter to Send -->
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Enter to send</span>
-                                <span class="toggle-desc">Press Enter to send message, Shift+Enter for a new line.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleEnterToSend" checked>
-                                <span class="slider"></span>
-                            </label>
+                        <div class="form-group" style="margin-top: 14px;">
+                            <label for="settingResponseStyle">Response Style</label>
+                            <select id="settingResponseStyle" class="settings-select">
+                                <option value="structured" selected>Structured (Headings, Steps & Tables)</option>
+                                <option value="concise">Ultra-Brief & Direct</option>
+                                <option value="detailed">Detailed & Explanatory</option>
+                            </select>
                         </div>
+                    </div>
 
-                        <!-- Show Timestamps -->
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Show timestamps</span>
-                                <span class="toggle-desc">Display time tags next to conversation messages.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleTimestamps" checked>
-                                <span class="slider"></span>
+                    <!-- TAB 3: MODEL -->
+                    <div class="tab-pane" id="paneModel">
+                        <h4 class="pane-title">Model Selection</h4>
+                        <p class="pane-subtitle">Select the intelligence engine powering JARVIS.</p>
+
+                        <div class="model-selection-list">
+                            <label class="model-option-card active">
+                                <input type="radio" name="activeModelRadio" value="llama-3.3" checked>
+                                <div class="model-info-block">
+                                    <span class="model-title">Llama 3.3 70B</span>
+                                    <span class="model-sub">High-speed reasoning & code generation</span>
+                                </div>
+                                <span class="badge badge-default">Active</span>
                             </label>
-                        </div>
 
-                        <!-- Compact Mode -->
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Compact mode</span>
-                                <span class="toggle-desc">Reduce vertical padding between message bubbles.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleCompactMode">
-                                <span class="slider"></span>
+                            <label class="model-option-card">
+                                <input type="radio" name="activeModelRadio" value="gemini-3.6">
+                                <div class="model-info-block">
+                                    <span class="model-title">Gemini 3.6 Flash</span>
+                                    <span class="model-sub">Multimodal analysis & 1M token context</span>
+                                </div>
+                            </label>
+
+                            <label class="model-option-card">
+                                <input type="radio" name="activeModelRadio" value="gpt-4o">
+                                <div class="model-info-block">
+                                    <span class="model-title">GPT-4o</span>
+                                    <span class="model-sub">Advanced logic & task planning</span>
+                                </div>
                             </label>
                         </div>
                     </div>
 
-                    <!-- TAB 4: NOTIFICATIONS -->
-                    <div class="tab-pane" id="paneNotifications">
-                        <h4 class="pane-title">Notification Preferences</h4>
+                    <!-- TAB 4: SYSTEM -->
+                    <div class="tab-pane" id="paneSystem">
+                        <h4 class="pane-title">System Preferences</h4>
+                        <p class="pane-subtitle">Configure desktop integration and startup behavior.</p>
 
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Browser notifications</span>
-                                <span class="toggle-desc">Receive desktop notifications when long AI responses finish generating.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleBrowserNotif">
-                                <span class="slider"></span>
+                        <div class="toggle-list">
+                            <label class="toggle-row">
+                                <div class="toggle-text">
+                                    <span class="toggle-title">Launch with Windows</span>
+                                    <span class="toggle-desc">Start JARVIS in background tray upon startup</span>
+                                </div>
+                                <input type="checkbox" checked class="switch-checkbox">
                             </label>
-                        </div>
 
-                        <div class="setting-toggle-card">
-                            <div class="toggle-info">
-                                <span class="toggle-title">Response completion sound</span>
-                                <span class="toggle-desc">Play a subtle chime when assistant completes output.</span>
-                            </div>
-                            <label class="switch-toggle">
-                                <input type="checkbox" id="toggleCompletionSound" checked>
-                                <span class="slider"></span>
+                            <label class="toggle-row">
+                                <div class="toggle-text">
+                                    <span class="toggle-title">Sound Alerts</span>
+                                    <span class="toggle-desc">Play subtle audio notification upon action completion</span>
+                                </div>
+                                <input type="checkbox" checked class="switch-checkbox">
                             </label>
-                        </div>
-                    </div>
-
-                    <!-- TAB 5: PRIVACY & SECURITY -->
-                    <div class="tab-pane" id="panePrivacy">
-                        <h4 class="pane-title">Privacy & Security</h4>
-                        
-                        <div class="setting-group">
-                            <label class="setting-label">Active Sessions</label>
-                            <p class="setting-desc">Currently signed in on this web browser instance.</p>
-                            <button class="btn btn-secondary mt-2" id="logoutAllBtn">Sign Out From All Devices</button>
-                        </div>
-
-                        <div class="settings-divider"></div>
-
-                        <div class="setting-group danger-zone">
-                            <h4 class="text-danger">Delete Account</h4>
-                            <p class="setting-desc">Permanently remove your profile and wipe all conversation thread history stored in MongoDB.</p>
-                            <button class="btn btn-danger mt-2" id="deleteAccountInitBtn">Delete Account</button>
-                        </div>
-                    </div>
-
-                    <!-- TAB 6: KEYBOARD SHORTCUTS -->
-                    <div class="tab-pane" id="paneShortcuts">
-                        <h4 class="pane-title">Keyboard Shortcuts</h4>
-                        
-                        <div class="shortcuts-list">
-                            <div class="shortcut-row">
-                                <span>Open Search</span>
-                                <kbd>Ctrl + K</kbd>
-                            </div>
-                            <div class="shortcut-row">
-                                <span>Start New Chat</span>
-                                <kbd>Ctrl + Shift + O</kbd>
-                            </div>
-                            <div class="shortcut-row">
-                                <span>Send Message</span>
-                                <kbd>Enter</kbd>
-                            </div>
-                            <div class="shortcut-row">
-                                <span>Add Newline</span>
-                                <kbd>Shift + Enter</kbd>
-                            </div>
-                            <div class="shortcut-row">
-                                <span>Close Modals / Overlays</span>
-                                <kbd>Esc</kbd>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TAB 7: ABOUT -->
-                    <div class="tab-pane" id="paneAbout">
-                        <h4 class="pane-title">About AI Assistant</h4>
-                        <p class="pane-subtitle">Production-grade AI Chat Application</p>
-
-                        <div class="about-info-box">
-                            <p><strong>Version:</strong> 2.5.0 (Pro)</p>
-                            <p><strong>AI Engine:</strong> Llama 3.3 70B (Groq) / Gemini 2.0 / OpenAI</p>
-                            <p><strong>Database:</strong> MongoDB Mongoose Persistent Storage</p>
-                            <p><strong>Security:</strong> JWT HTTP-Only Cookies & Password Hashing</p>
                         </div>
                     </div>
 
@@ -672,19 +456,7 @@
         </div>
     </div>
 
-    <!-- Delete Account Confirmation Modal -->
-    <div class="modal-backdrop" id="deleteConfirmModal" style="display: none;">
-        <div class="confirm-modal-card">
-            <h3 class="text-danger">Delete Account?</h3>
-            <p>This action is <strong>irreversible</strong>. All your saved threads and account settings will be permanently erased.</p>
-            <div class="modal-actions">
-                <button class="btn btn-ghost" id="cancelDeleteAccountBtn">Cancel</button>
-                <button class="btn btn-danger" id="confirmDeleteAccountBtn">Yes, Delete Account</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Application Controller JS -->
-    <script src="/app.js"></script>
+    <!-- Application Script (ES Module) -->
+    <script type="module" src="/app.js"></script>
 </body>
 </html>
